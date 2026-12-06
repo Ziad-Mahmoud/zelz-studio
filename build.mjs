@@ -36,7 +36,27 @@ function timeOf(slug) {
 }
 const faq = buildFaq(site, pricing, priceOf, timeOf);
 const fromPrice = (slug) => { const s = svc(slug); return s && s.hours ? money(Est.baseline(s, pricing).cost[0]) : priceOf(slug); };
-const initials = (n) => n.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
+// Illustrated brand avatar (not a person) used until a real photo is added for a role.
+function avatarArt(m, i) {
+  const id = "av" + i;
+  const [a, b] = m.colors || ["#FF6B35", "#FFB347"];
+  const ink = "#0B0F1A";
+  const acc = [
+    // headset
+    `<path d="M26 33a14 14 0 0 1 28 0" fill="none" stroke="#fff" stroke-opacity=".92" stroke-width="3" stroke-linecap="round"/><rect x="22.5" y="30" width="6" height="10" rx="3" fill="#fff"/><rect x="51.5" y="30" width="6" height="10" rx="3" fill="#fff"/>`,
+    // beanie
+    `<path d="M26.5 31.5a13.5 13.5 0 0 1 27 0z" fill="#fff" fill-opacity=".95"/><rect x="25.5" y="29.5" width="29" height="4.5" rx="2.25" fill="#fff"/><circle cx="40" cy="17" r="3.2" fill="#fff"/>`,
+    // glasses
+    `<rect x="30" y="29.5" width="8.5" height="6" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><rect x="41.5" y="29.5" width="8.5" height="6" rx="2.5" fill="none" stroke="#fff" stroke-width="2"/><path d="M38.5 32h3" stroke="#fff" stroke-width="2"/>`,
+  ][i % 3];
+  return `<svg viewBox="0 0 80 80" role="img" aria-label="Illustrated avatar for ${esc(m.role)}"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="80" height="80" rx="22" fill="url(#${id})"/><circle cx="64" cy="14" r="22" fill="#fff" fill-opacity=".12"/><circle cx="12" cy="74" r="16" fill="#fff" fill-opacity=".08"/><path d="M13 80c1.5-16 12.5-25 27-25s25.5 9 27 25z" fill="${ink}" fill-opacity=".9"/><circle cx="40" cy="33" r="13" fill="${ink}" fill-opacity=".9"/>${acc}</svg>`;
+}
+function teamCard(m, i) {
+  const media = m.photo
+    ? `<img src="{{root}}assets/img/team/${esc(m.photo)}" alt="${esc(m.name || m.role)}" width="80" height="80" loading="lazy">`
+    : avatarArt(m, i);
+  return `<div class="card team-card reveal"><div class="avatar">${media}<span class="avatar-badge">${icon(m.icon || "spark")}</span></div><h3>${esc(m.name || m.role)}</h3><div class="small" style="color:var(--teal);margin-bottom:10px">${esc(m.name ? m.role : m.focus || "")}</div><p>${esc(m.bio)}</p>${m.linkedin ? `<a class="small" href="${esc(m.linkedin)}" target="_blank" rel="noopener">LinkedIn →</a>` : ""}</div>`;
+}
 const fmtDate = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-US", { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" });
 const mailto = (subject) => `mailto:${site.salesEmail}?subject=${encodeURIComponent(subject)}`;
 const bookHref = (r) => site.bookingUrl || `${r}contact.html`;
@@ -518,9 +538,9 @@ page({
   ["users", "Small, senior, accountable", "You talk to the people who build. No layers, no hand-offs to juniors you've never met."],
   ["spark", "Keep the spark", "We love games. That craft and care shows in every product — even enterprise ones."],
 ].map(([i, t, d]) => `<div class="card reveal"><div class="icon">${icon(i)}</div><h3>${t}</h3><p>${d}</p></div>`).join("")}</div></div></section>
-<section class="section alt"><div class="container"><div class="section-head"><div class="eyebrow">Team</div><h2>The people you'll actually work with.</h2></div>
-<div class="grid grid-3">${team.map((m) => `<div class="card reveal"><div class="avatar">${initials(m.name)}</div><h3>${esc(m.name)}</h3><div class="small" style="color:var(--teal);margin-bottom:10px">${esc(m.role)}</div><p>${esc(m.bio)}</p>${m.linkedin ? `<a class="small" href="${esc(m.linkedin)}" target="_blank" rel="noopener">LinkedIn →</a>` : ""}</div>`).join("")}</div>
-<p class="muted small" style="margin-top:18px">We scale with vetted specialists (audio, backend, 3D art) under the same NDA, quality standards and single point of contact.</p></div></section>
+<section class="section alt"><div class="container"><div class="section-head"><div class="eyebrow">Team</div><h2>Senior roles on every project.</h2><p class="lead">Small and accountable: you talk to the people who build, with no account-manager layer in between.</p></div>
+<div class="grid grid-3">${team.map(teamCard).join("")}</div>
+<p class="muted small" style="margin-top:18px">We scale with vetted specialists (audio, backend, 3D art) under the same NDA, quality standards and single point of contact. You'll meet everyone on your project on the first call.</p></div></section>
 <section class="section"><div class="container split">
   <div class="reveal"><div class="eyebrow">Why a young studio?</div><h2>Hungry, senior, and accountable.</h2><p class="lead">Established agencies are great — and expensive, with your project competing for attention. We're early, which means our founders are on your project, our reputation is built one client at a time, and we have every reason to over-deliver.</p><a class="btn btn-ghost" href="pricing.html">See the founding-client offer ${icon("arrow")}</a></div>
   <div class="card reveal"><h3>Company facts</h3><ul class="contact-list">

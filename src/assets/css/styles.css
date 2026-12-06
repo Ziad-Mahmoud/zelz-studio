@@ -280,7 +280,10 @@ textarea { min-height: 130px; resize: vertical; }
 .contact-list svg { width: 22px; height: 22px; color: var(--flare); flex: none; margin-top: 2px; }
 
 /* Team */
-.avatar { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; font: 700 1.3rem var(--font-display); color: #1a0d05; background: var(--grad); margin-bottom: 16px; }
+.avatar { position: relative; width: 80px; height: 80px; margin-bottom: 18px; }
+.avatar > svg, .avatar > img { width: 80px; height: 80px; border-radius: 22px; object-fit: cover; box-shadow: 0 12px 30px -12px rgba(0, 0, 0, .7); }
+.avatar-badge { position: absolute; right: -8px; bottom: -6px; width: 30px; height: 30px; border-radius: 10px; display: grid; place-items: center; background: var(--night); border: 1px solid var(--line-2); color: var(--flare); }
+.avatar-badge svg { width: 16px; height: 16px; }
 
 /* Brand page */
 .swatch { border-radius: 14px; overflow: hidden; border: 1px solid var(--line); background: var(--slate); }

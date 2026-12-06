@@ -77,25 +77,41 @@ export const pricing = {
   foundingClient: { discountPercent: 15, slots: 5 }, // honest startup hook
 };
 
-// Team — TODO: replace with real people. Real faces + LinkedIn links build trust.
+// Team / core roles.
+// While `name` is empty, a card shows the ROLE with an illustrated avatar — honest
+// and still polished. When a real person fills the role, add `name`, `photo`
+// (a file in src/assets/img/team/, e.g. "ziad.jpg") and `linkedin`; the card then
+// shows their name and photo automatically. Never add invented people.
 export const team = [
   {
-    name: "Your Name",
+    name: "",
+    photo: "",
     role: "Founder · Lead Unity Engineer",
-    bio: "Designs architecture, owns delivery and talks to every client directly. Years of shipping Unity projects across mobile, XR and simulation.",
+    focus: "Architecture & delivery",
+    bio: "Designs the architecture, owns delivery and talks to every client directly — from the first call to launch day.",
     linkedin: "",
+    icon: "code",
+    colors: ["#FF6B35", "#FFB347"],
   },
   {
-    name: "Teammate Name",
+    name: "",
+    photo: "",
     role: "Technical Artist",
-    bio: "Shaders, VFX, lighting and performance budgets — making things look great at 60 fps on real devices.",
+    focus: "Shaders, VFX & performance",
+    bio: "Lighting, shaders, VFX and performance budgets — making things look great at 60 fps on real devices.",
     linkedin: "",
+    icon: "brush",
+    colors: ["#2DD4BF", "#38BDF8"],
   },
   {
-    name: "Teammate Name",
+    name: "",
+    photo: "",
     role: "Game Designer · Producer",
-    bio: "Turns ideas into loops, economies and milestone plans. Your day-to-day point of contact.",
+    focus: "Design, economy & your day-to-day contact",
+    bio: "Turns ideas into core loops, economies and milestone plans, and keeps you updated every week.",
     linkedin: "",
+    icon: "target",
+    colors: ["#A78BFA", "#F472B6"],
   },
 ];
 
